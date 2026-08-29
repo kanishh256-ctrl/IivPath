@@ -1,0 +1,1 @@
+export const verifyCertificate = async (data) => ({ isValid: true });

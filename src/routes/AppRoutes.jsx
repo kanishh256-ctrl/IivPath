@@ -9,6 +9,7 @@ import UserDetection from '../pages/Auth/UserDetection';
 import CertificateVerification from '../pages/Certificate/CertificateVerification';
 import PersonalDetails from '../pages/Profile/PersonalDetails';
 import JobPreferences from '../pages/Profile/JobPreferences';
+import ProfileSetupComplete from '../pages/Profile/ProfileSetupComplete';
 import ProfileManagement from '../pages/Profile/ProfileManagement';
 import JobMatching from '../pages/Jobs/JobMatching';
 import JobListings from '../pages/Jobs/JobListings';
@@ -29,6 +30,7 @@ export default function AppRoutes() {
         <Route path="/certificate-verification" element={<CertificateVerification />} />
         <Route path="/personal-details" element={<PersonalDetails />} />
         <Route path="/job-preferences" element={<JobPreferences />} />
+        <Route path="/profile-setup-complete" element={<ProfileSetupComplete />} />
         <Route path="/job-matching" element={<JobMatching />} />
         <Route path="/jobs" element={<JobListings />} />
         <Route path="/jobs/:jobId" element={<JobDetails />} />

@@ -34,6 +34,56 @@ export default function BottomWaves({ variant = "default" }) {
       </footer>
     );
   }
+  if (variant === 'verification') {
+    return (
+      <footer className="relative w-full h-[25vh] mt-auto overflow-hidden left-0 z-0 pointer-events-none">
+        <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad-back-verif" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#0F766E" stopOpacity="0.05"></stop>
+              <stop offset="100%" stopColor="#0F766E" stopOpacity="0.15"></stop>
+            </linearGradient>
+            <linearGradient id="grad-mid-verif" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#0F766E" stopOpacity="0.2"></stop>
+              <stop offset="100%" stopColor="#0F766E" stopOpacity="0.4"></stop>
+            </linearGradient>
+            <linearGradient id="grad-front-verif" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#12355B" stopOpacity="0.85"></stop>
+              <stop offset="100%" stopColor="#12355B" stopOpacity="1"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M0,160L60,170.7C120,181,240,203,360,192C480,181,600,139,720,128C840,117,960,139,1080,165.3C1200,192,1320,224,1380,240L1440,256L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z" fill="url(#grad-back-verif)"></path>
+          <path d="M1200,0 Q1100,100 1300,200 T1400,300" fill="none" stroke="#006a63" strokeDasharray="6,12" strokeWidth="2" opacity="0.3"></path>
+          <path d="M0,224L80,213.3C160,203,320,181,480,192C640,203,800,245,960,245.3C1120,245,1280,203,1360,181.3L1440,160L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z" fill="url(#grad-mid-verif)"></path>
+          <circle cx="400" cy="220" r="4" fill="#0F766E" opacity="0.4"></circle>
+          <circle cx="1100" cy="260" r="6" fill="#F59E0B" opacity="0.3"></circle>
+          <path d="M0,288L120,272C240,256,480,224,720,224C960,224,1200,256,1320,272L1440,288L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z" fill="url(#grad-front-verif)"></path>
+          <circle cx="800" cy="280" r="5" fill="#F59E0B" opacity="0.5"></circle>
+          <circle cx="200" cy="295" r="3" fill="#0F766E" opacity="0.6"></circle>
+        </svg>
+        <div className="absolute bottom-4 left-0 w-full text-center z-10 pointer-events-auto">
+          <p className="font-label-sm text-label-sm text-on-primary opacity-80">
+            © 2024 LivPath AI. Your path to growth.
+          </p>
+        </div>
+      </footer>
+    );
+  }
+  
+  if (variant === 'success') {
+    return (
+      <footer className="fixed bottom-0 left-0 w-full z-0 pointer-events-none h-48 md:h-64 flex items-end">
+        <svg className="w-full h-full object-cover absolute bottom-0" preserveAspectRatio="none" viewBox="0 0 1440 320">
+          {/* Pale Blue Wave (Back) */}
+          <path d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z" fill="#E0F2FE" fillOpacity="0.5"></path>
+          {/* Teal Wave (Middle) */}
+          <path d="M0,256L60,245.3C120,235,240,213,360,213.3C480,213,600,235,720,224C840,213,960,171,1080,165.3C1200,160,1320,192,1380,208L1440,224L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z" fill="#0F766E" fillOpacity="0.8"></path>
+          {/* Navy Wave (Front) */}
+          <path d="M0,288L80,282.7C160,277,320,267,480,266.7C640,267,800,277,960,261.3C1120,245,1280,203,1360,181.3L1440,160L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z" fill="#12355B"></path>
+        </svg>
+      </footer>
+    );
+  }
 
   return (
     <div className="relative w-full mt-auto bg-surface-container-lowest">

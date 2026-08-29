@@ -28,7 +28,7 @@ export default function Home() {
       </div>
 
       {/* Hero Visual (Interactive Microphone) */}
-      <div className="relative w-full max-w-2xl mx-auto h-[400px] flex items-center justify-center mb-16">
+      <div className="relative w-full max-w-2xl mx-auto h-[25rem] flex items-center justify-center mb-16">
         {/* Connecting Paths */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 400">
           <path className="dotted-path" d="M400,200 C300,100 200,150 150,150" fill="none" stroke="#006a63" strokeOpacity="0.5" strokeWidth="2"></path>
@@ -113,22 +113,22 @@ export default function Home() {
 
       {/* Trust Bar */}
       <div className="w-full max-w-4xl mx-auto glass-panel rounded-2xl p-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-6 shadow-sm z-10 mb-20 relative">
-        <div className="flex flex-col items-center justify-center flex-1 min-w-[150px] text-center">
+        <div className="flex flex-col items-center justify-center flex-1 min-w-[9.375rem] text-center">
           <span className="material-symbols-outlined text-primary mb-2">touch_app</span>
           <span className="font-label-md text-label-md text-on-surface">Easy to Use</span>
         </div>
         <div className="hidden md:block w-px h-10 bg-outline-variant/30"></div>
-        <div className="flex flex-col items-center justify-center flex-1 min-w-[150px] text-center">
+        <div className="flex flex-col items-center justify-center flex-1 min-w-[9.375rem] text-center">
           <span className="material-symbols-outlined text-primary mb-2">record_voice_over</span>
           <span className="font-label-md text-label-md text-on-surface">Voice Guided</span>
         </div>
         <div className="hidden md:block w-px h-10 bg-outline-variant/30"></div>
-        <div className="flex flex-col items-center justify-center flex-1 min-w-[150px] text-center">
+        <div className="flex flex-col items-center justify-center flex-1 min-w-[9.375rem] text-center">
           <span className="material-symbols-outlined text-primary mb-2">translate</span>
           <span className="font-label-md text-label-md text-on-surface">In Your Language</span>
         </div>
         <div className="hidden md:block w-px h-10 bg-outline-variant/30"></div>
-        <div className="flex flex-col items-center justify-center flex-1 min-w-[150px] text-center">
+        <div className="flex flex-col items-center justify-center flex-1 min-w-[9.375rem] text-center">
           <span className="material-symbols-outlined text-primary mb-2">shield</span>
           <span className="font-label-md text-label-md text-on-surface">Secure &amp; Private</span>
         </div>

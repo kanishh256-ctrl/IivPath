@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <>
       <LanguageWelcomeModal />
-      <div className="pt-32 pb-40 px-margin-mobile md:px-margin-desktop relative z-10 flex flex-col items-center justify-center text-center">
+      <div className="pt-12 pb-24 px-margin-mobile md:px-margin-desktop relative z-10 flex flex-col items-center justify-center text-center">
       {/* Header Section */}
       <div className="max-w-3xl mx-auto flex flex-col items-center gap-6 mb-16 relative">
         <div className="w-16 h-16 rounded-2xl bg-primary-container flex items-center justify-center shadow-md mb-4 transform hover:scale-105 transition-transform duration-300">

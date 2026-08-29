@@ -4,9 +4,8 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguageContext } from '../../context/LanguageContext';
 import { translations } from '../../translations';
 import { jobService } from '../../services/jobService';
-import { getJobMatchInsights } from '../../utils/jobMatchUtils';
+import { getJobMatchInsights, getQualificationGap } from '../../utils/jobMatchUtils';
 import JobLocationMap from '../../components/jobs/JobLocationMap';
-import BottomWaves from '../../components/layout/BottomWaves';
 
 export default function JobDetails() {
   const { jobId } = useParams();
@@ -86,9 +85,17 @@ export default function JobDetails() {
     );
   }
 
+  const gap = getQualificationGap(job, profileData);
+  const gapHeadline =
+    gap.level === 'ready'
+      ? t('jobDetails_gapReady')
+      : gap.level === 'close'
+        ? t('jobDetails_gapClose')
+        : t('jobDetails_gapStretch');
+
   return (
     <div className="flex-grow w-full flex flex-col relative z-10 min-h-screen">
-      
+
       {/* Ambient Background Orbs */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
         <div className="absolute rounded-full blur-[80px] opacity-30 w-[600px] h-[600px] bg-primary-fixed-dim top-[-100px] right-[-100px]"></div>
@@ -102,7 +109,7 @@ export default function JobDetails() {
         </svg>
       </div>
 
-      <div className="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-lg flex flex-col gap-stack-lg flex-grow pb-48">
+      <div className="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-md flex flex-col gap-stack-lg flex-grow pb-stack-lg">
         
         {/* Back Navigation */}
         <button 
@@ -198,6 +205,66 @@ export default function JobDetails() {
               </section>
             )}
 
+            {/* Skills & qualifications to build */}
+            {gap.toLearn.length > 0 && (
+              <section className="bg-surface/70 backdrop-blur-md border border-white/40 shadow-[0px_4px_24px_rgba(18,53,91,0.05)] rounded-xl p-margin-mobile animate-fade-in" style={{ animationDelay: '0.25s' }}>
+                <h2 className="font-headline-md text-primary mb-1">{t('jobDetails_gapTitle')}</h2>
+                <p className="font-body-md text-on-surface-variant mb-4">{gapHeadline}</p>
+
+                {/* Readiness bar */}
+                <div className="mb-5">
+                  <div className="flex justify-between font-label-sm text-on-surface-variant mb-1">
+                    <span>{t('jobDetails_readiness')}</span>
+                    <span className="text-primary font-bold">{gap.readiness}%</span>
+                  </div>
+                  <div className="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+                    <div className="h-full bg-secondary rounded-full transition-all" style={{ width: `${gap.readiness}%` }}></div>
+                  </div>
+                </div>
+
+                {gap.have.length > 0 && (
+                  <div className="mb-4">
+                    <h3 className="font-label-sm text-outline tracking-widest uppercase mb-2">{t('jobDetails_youHave')}</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {gap.have.map((skill) => (
+                        <span key={skill} className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-secondary/10 text-secondary font-label-md border border-secondary/20">
+                          <span className="material-symbols-outlined text-[16px]">check</span>
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <h3 className="font-label-sm text-outline tracking-widest uppercase mb-2">{t('jobDetails_toLearn')}</h3>
+                  <ul className="flex flex-col gap-2">
+                    {gap.toLearn.map((item) => (
+                      <li key={item.label} className="flex items-start gap-3 bg-surface-container-low rounded-lg p-3 border border-outline-variant/30">
+                        <span className="material-symbols-outlined text-secondary mt-0.5">
+                          {item.type === 'qualification' ? 'school' : 'add_task'}
+                        </span>
+                        <div>
+                          <p className="font-body-md text-on-surface">{item.label}</p>
+                          <p className="font-label-sm text-on-surface-variant capitalize">{item.type}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {gap.trainingAvailable && (
+                  <div className="mt-4 flex items-start gap-3 bg-[#F0FDFA] border border-secondary/20 rounded-lg p-3">
+                    <span className="material-symbols-outlined text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>volunteer_activism</span>
+                    <div>
+                      <p className="font-label-md font-bold text-secondary">{t('jobDetails_trainingAvailable')}</p>
+                      <p className="font-body-md text-on-surface">{gap.trainingNote}</p>
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
+
             {/* About & Requirements */}
             <section className="bg-surface/70 backdrop-blur-md border border-white/40 shadow-[0px_4px_24px_rgba(18,53,91,0.05)] rounded-xl p-margin-mobile animate-fade-in" style={{ animationDelay: '0.3s' }}>
               <h2 className="font-headline-md text-primary mb-4">{t('jobDetails_aboutWork')}</h2>
@@ -241,7 +308,7 @@ export default function JobDetails() {
           </div>
 
           {/* Right Column (Sticky Action Panel) */}
-          <div className="lg:col-span-4 lg:sticky lg:top-[120px] animate-fade-in" style={{ animationDelay: '0.2s' }}>
+          <div className="lg:col-span-4 lg:sticky lg:top-20 animate-fade-in" style={{ animationDelay: '0.2s' }}>
             <div className="bg-surface/70 backdrop-blur-md border border-white/40 rounded-xl p-margin-mobile flex flex-col gap-6 shadow-md border-t-4 border-t-primary">
               <div>
                 <h2 className="font-headline-md text-primary">{job.title}</h2>
@@ -283,11 +350,6 @@ export default function JobDetails() {
           </div>
 
         </div>
-      </div>
-
-      {/* Full-bleed bottom waves */}
-      <div className="absolute bottom-0 left-0 right-0 w-full z-0 pointer-events-none">
-        <BottomWaves variant="default" />
       </div>
 
     </div>

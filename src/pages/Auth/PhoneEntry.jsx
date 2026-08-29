@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { sendOTP } from '../../services/authService';
-import Header from '../../components/layout/Header';
-import BottomWaves from '../../components/layout/BottomWaves';
 
 export default function PhoneEntry() {
   const navigate = useNavigate();
@@ -47,10 +45,8 @@ export default function PhoneEntry() {
         </svg>
       </div>
 
-      <Header />
-
       {/* Main Content: Two-Zone Layout */}
-      <main className="flex-grow flex flex-col md:flex-row relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-md gap-stack-lg min-h-[70vh] pb-24 mt-20">
+      <main className="flex-grow flex flex-col md:flex-row relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-md gap-stack-lg min-h-[70vh] pb-24">
         
         {/* Left Panel: Brand & Voice Context (Hidden on small screens for focus) */}
         <div className="hidden md:flex flex-1 flex-col justify-center items-start pl-8 pr-16 relative">
@@ -173,8 +169,6 @@ export default function PhoneEntry() {
           </div>
         </div>
       </main>
-      
-      <BottomWaves variant="auth" />
     </div>
   );
 }

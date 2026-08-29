@@ -4,7 +4,6 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguageContext } from '../../context/LanguageContext';
 import { translations } from '../../translations';
 import { jobService } from '../../services/jobService';
-import BottomWaves from '../../components/layout/BottomWaves';
 
 export default function JobMatching() {
   const navigate = useNavigate();
@@ -60,7 +59,7 @@ export default function JobMatching() {
   };
 
   return (
-    <div className="flex-grow w-full flex flex-col relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-lg gap-stack-lg min-h-screen">
+    <div className="flex-grow w-full flex flex-col relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-md gap-stack-lg">
       
       {/* Atmospheric Background Layers */}
       <div className="fixed inset-0 pointer-events-none z-0 opacity-80" style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(15, 118, 110, 0.05) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 40%)', backgroundSize: '100% 100%' }}></div>
@@ -93,7 +92,7 @@ export default function JobMatching() {
           </button>
         </div>
       ) : (
-        <div className="z-10 flex flex-col gap-stack-lg flex-grow pb-48">
+        <div className="z-10 flex flex-col gap-stack-lg flex-grow pb-stack-lg">
           {/* Welcome & Voice Context */}
           <section className="flex flex-col gap-stack-md animate-fade-in">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
@@ -193,11 +192,6 @@ export default function JobMatching() {
           </section>
         </div>
       )}
-
-      {/* Full-bleed bottom waves via absolute positioning trick so it doesn't break flex layout */}
-      <div className="absolute bottom-0 left-0 right-0 w-full z-0 pointer-events-none">
-        <BottomWaves variant="verification" />
-      </div>
     </div>
   );
 }

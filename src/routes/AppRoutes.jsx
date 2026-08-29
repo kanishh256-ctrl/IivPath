@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
-import ProtectedRoute from './ProtectedRoute';
-import PageLayout from '../components/layout/PageLayout';
+import OnboardingLayout from '../components/layout/OnboardingLayout';
+import MainAppLayout from '../components/layout/MainAppLayout';
 
 import Home from '../pages/Home/Home';
 import PhoneEntry from '../pages/Auth/PhoneEntry';
@@ -21,8 +21,13 @@ import ApplicationStatus from '../pages/Applications/ApplicationStatus';
 
 export default function AppRoutes() {
   return (
-    <PageLayout>
-      <Routes>
+    <Routes>
+      {/* ---------------------------------------------------------------
+          ONBOARDING EXPERIENCE
+          Guided, mostly linear flow. Keeps the existing onboarding
+          header/layout. No main navigation bar here.
+      --------------------------------------------------------------- */}
+      <Route element={<OnboardingLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/auth/phone" element={<PhoneEntry />} />
         <Route path="/auth/otp" element={<OTPVerification />} />
@@ -31,15 +36,28 @@ export default function AppRoutes() {
         <Route path="/personal-details" element={<PersonalDetails />} />
         <Route path="/job-preferences" element={<JobPreferences />} />
         <Route path="/profile-setup-complete" element={<ProfileSetupComplete />} />
+      </Route>
+
+      {/* ---------------------------------------------------------------
+          MAIN LIVPATH AI EXPERIENCE
+          Persistent navigation: Jobs / Discover, My Applications, My Profile.
+          Entry point from onboarding is /job-matching.
+      --------------------------------------------------------------- */}
+      <Route element={<MainAppLayout />}>
+        {/* Jobs / Discover */}
         <Route path="/job-matching" element={<JobMatching />} />
         <Route path="/jobs" element={<JobListings />} />
         <Route path="/jobs/:jobId" element={<JobDetails />} />
+
+        {/* Application flow (conceptually part of My Applications) */}
         <Route path="/application/review/:jobId" element={<ReviewApplication />} />
         <Route path="/application/success/:applicationId" element={<ApplicationSuccess />} />
         <Route path="/applications" element={<MyApplications />} />
         <Route path="/applications/:applicationId" element={<ApplicationStatus />} />
-        <Route path="/profile" element={<ProtectedRoute><ProfileManagement /></ProtectedRoute>} />
-      </Routes>
-    </PageLayout>
+
+        {/* Profile */}
+        <Route path="/profile" element={<ProfileManagement />} />
+      </Route>
+    </Routes>
   );
 }

@@ -54,6 +54,7 @@
   --color-primary-fixed-dim: #aac8f6;
   --color-on-surface: #1a1c1e;
   --color-on-error-container: #93000a;
+  --color-glass-stroke: rgba(255, 255, 255, 0.4);
   
   --spacing-container-max: 80rem;
   --spacing-stack-md: 1.5rem;
@@ -115,6 +116,14 @@
   letter-spacing: -0.01em;
   font-weight: 600;
 }
+@utility text-headline-sm {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+@utility font-headline-sm {
+  font-family: Inter;
+}
 @utility text-display-lg {
   font-size: 3rem;
   line-height: 3.5rem;
@@ -124,10 +133,13 @@
 
 html {
   font-size: 16px;
+  color-scheme: light;
+  background-color: #F8FAFC;
 }
 
 body {
   margin: 0;
+  background-color: #F8FAFC;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
@@ -202,4 +214,40 @@ body {
 .bg-dots {
     background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
     background-size: 24px 24px;
+}
+
+.ambient-shadow {
+    box-shadow: 0 10px 40px -10px rgba(18, 53, 91, 0.08);
+}
+
+@keyframes ripple {
+    0% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(2.4); opacity: 0; }
+}
+.animate-ripple {
+    animation: ripple 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* --- Global footer (BottomWaves) --- */
+@keyframes footer-drift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-48px); }
+}
+.footer-drift {
+    animation: footer-drift 22s ease-in-out infinite alternate;
+}
+.footer-node {
+    animation: pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+    .footer-drift,
+    .footer-node {
+        animation: none !important;
+    }
 }

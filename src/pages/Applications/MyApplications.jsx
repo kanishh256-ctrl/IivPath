@@ -3,7 +3,6 @@ import { useLanguageContext } from '../../context/LanguageContext';
 import { translations } from '../../translations';
 import { applicationService } from '../../services/applicationService';
 import ApplicationCard from '../../components/applications/ApplicationCard';
-import BottomWaves from '../../components/layout/BottomWaves';
 import { useNavigate } from 'react-router-dom';
 
 export default function MyApplications() {
@@ -97,7 +96,7 @@ export default function MyApplications() {
         </svg>
       </div>
 
-      <div className="flex-grow w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-sm flex flex-col relative z-10 pb-48">
+      <div className="flex-grow w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-sm flex flex-col relative z-10 pb-stack-lg">
         
         {/* Introduction */}
         <section className="mb-stack-lg flex flex-col md:flex-row justify-between items-start md:items-end gap-stack-md animate-fade-in">
@@ -183,11 +182,6 @@ export default function MyApplications() {
              </button>
           </section>
         )}
-      </div>
-
-      {/* Signature Waves Footer */}
-      <div className="absolute bottom-0 left-0 right-0 w-full z-0 pointer-events-none">
-        <BottomWaves variant="verification" />
       </div>
 
     </div>

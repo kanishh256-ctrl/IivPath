@@ -56,3 +56,44 @@ export function getJobMatchInsights(job, profileData) {
     reasons
   };
 }
+
+/**
+ * Qualification gap for a job: what the user already has vs. what they would
+ * need to learn (missing required skills + formal qualifications), plus whether
+ * training is available. Used on the Job Details page and the Discover cards.
+ */
+export function getQualificationGap(job, profileData) {
+  const userSkills = (profileData?.jobPreferences?.skills || []).map(s => s.toLowerCase());
+  const required = job?.skillsRequired || [];
+  const quals = job?.qualifications || [];
+
+  const have = required.filter(s => userSkills.includes(s.toLowerCase()));
+  const missingSkills = required.filter(s => !userSkills.includes(s.toLowerCase()));
+
+  const toLearn = [
+    ...missingSkills.map(label => ({ label, type: 'skill' })),
+    ...quals.map(label => ({ label, type: 'qualification' })),
+  ];
+
+  const total = required.length + quals.length;
+  const readiness = total === 0 ? 100 : Math.round((have.length / total) * 100);
+
+  let level = 'ready';
+  if (readiness < 40) level = 'stretch';
+  else if (readiness < 80) level = 'close';
+
+  return {
+    have,
+    toLearn,
+    readiness,
+    level,
+    trainingAvailable: !!job?.trainingAvailable,
+    trainingNote: job?.trainingNote || '',
+  };
+}
+
+/** Skill overlap count between a job and the user's profile. */
+export function skillOverlap(job, profileData) {
+  const userSkills = (profileData?.jobPreferences?.skills || []).map(s => s.toLowerCase());
+  return (job?.skillsRequired || []).filter(s => userSkills.includes(s.toLowerCase())).length;
+}

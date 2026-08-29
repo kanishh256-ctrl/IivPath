@@ -5,7 +5,6 @@ import { useLanguageContext } from '../../context/LanguageContext';
 import { translations } from '../../translations';
 import { jobService } from '../../services/jobService';
 import { applicationService } from '../../services/applicationService';
-import BottomWaves from '../../components/layout/BottomWaves';
 
 export default function ReviewApplication() {
   const { jobId } = useParams();
@@ -133,7 +132,7 @@ export default function ReviewApplication() {
         <path className="animate-[dash_20s_linear_infinite]" d="M -100 400 C 300 400, 200 800, 600 1200 S 1000 1400, 1400 1600" fill="none" stroke="#006a63" strokeWidth="3" strokeDasharray="8 8" strokeLinecap="round" opacity="0.4"></path>
       </svg>
 
-      <div className="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-sm flex flex-col gap-stack-lg flex-grow pb-48">
+      <div className="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-sm flex flex-col gap-stack-lg flex-grow pb-stack-lg">
         
         {/* Back Navigation & Journey Indicator */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-stack-sm">
@@ -244,7 +243,7 @@ export default function ReviewApplication() {
           </div>
 
           {/* Right Column: Action Card */}
-          <div className="lg:col-span-4 sticky top-32 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+          <div className="lg:col-span-4 lg:sticky lg:top-20 animate-fade-in" style={{ animationDelay: '0.2s' }}>
             <div className="bg-surface/70 backdrop-blur-md border border-white/40 rounded-2xl p-stack-md flex flex-col gap-stack-md text-center shadow-lg transform transition-transform duration-300">
               
               <div className="flex justify-center mb-2">
@@ -312,11 +311,6 @@ export default function ReviewApplication() {
           </div>
 
         </div>
-      </div>
-
-      {/* Full-bleed bottom waves */}
-      <div className="absolute bottom-0 left-0 right-0 w-full z-0 pointer-events-none">
-        <BottomWaves variant="default" />
       </div>
 
     </div>

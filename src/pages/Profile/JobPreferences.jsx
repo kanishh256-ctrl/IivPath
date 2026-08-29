@@ -1,14 +1,17 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguageContext } from '../../context/LanguageContext';
 import { translations } from '../../translations';
 import { startListening, processJobPreferencesTranscript } from '../../services/voiceService';
 import { saveJobPreferences } from '../../services/profileService';
-import BottomWaves from '../../components/layout/BottomWaves';
+import OnboardingStepper from '../../components/layout/OnboardingStepper';
 
 export default function JobPreferences() {
   const navigate = useNavigate();
+  const location = useLocation();
+  // 'edit' when reached from My Profile; otherwise part of onboarding.
+  const isEditMode = location.state?.mode === 'edit';
   const { setProfileData } = useAuth();
   const { language } = useLanguageContext();
   const t = (key) => translations[language]?.[key] || translations['en']?.[key] || key;
@@ -70,7 +73,7 @@ export default function JobPreferences() {
         setProfileData(prev => ({ ...prev, jobPreferences: tempPrefs }));
         setVoiceState('success');
         setTimeout(() => {
-          navigate('/profile-setup-complete');
+          navigate(isEditMode ? '/profile' : '/profile-setup-complete');
         }, 1500);
       }
     } catch (error) {
@@ -105,49 +108,10 @@ export default function JobPreferences() {
   };
 
   return (
-    <div className="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-stack-lg pb-[30vh] relative z-10">
+    <div className="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-stack-md pb-stack-lg relative z-10">
       
       {/* Progress Indicator */}
-      <div className="w-full mb-stack-lg flex items-center justify-center max-w-3xl mx-auto hidden md:flex">
-        <div className="flex items-center w-full justify-between relative">
-          <div className="absolute left-0 right-0 h-0.5 bg-surface-container-high top-1/2 -translate-y-1/2 -z-10"></div>
-          
-          <div className="flex flex-col items-center gap-2 bg-[#F4F6F1] px-2 z-10">
-            <div className="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
-              <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>check</span>
-            </div>
-            <span className="font-label-sm text-label-sm text-on-surface-variant">Account</span>
-          </div>
-          
-          <div className="flex flex-col items-center gap-2 bg-[#F4F6F1] px-2 z-10">
-            <div className="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
-              <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>check</span>
-            </div>
-            <span className="font-label-sm text-label-sm text-on-surface-variant">Verify</span>
-          </div>
-          
-          <div className="flex flex-col items-center gap-2 bg-[#F4F6F1] px-2 z-10">
-            <div className="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
-              <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>check</span>
-            </div>
-            <span className="font-label-sm text-label-sm text-on-surface-variant">About You</span>
-          </div>
-          
-          <div className="flex flex-col items-center gap-2 bg-[#F4F6F1] px-2 z-10">
-            <div className="w-8 h-8 rounded-full border-2 border-secondary bg-surface text-secondary flex items-center justify-center animate-pulse-ring">
-              <span className="font-label-sm text-label-sm">4</span>
-            </div>
-            <span className="font-label-sm text-label-sm text-secondary font-bold">Work Preferences</span>
-          </div>
-          
-          <div className="flex flex-col items-center gap-2 bg-[#F4F6F1] px-2 z-10">
-            <div className="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
-              <span className="font-label-sm text-label-sm">5</span>
-            </div>
-            <span className="font-label-sm text-label-sm text-outline">Continue</span>
-          </div>
-        </div>
-      </div>
+      <OnboardingStepper currentStep={4} className="mb-stack-md" />
 
       <div className="flex flex-col md:flex-row gap-stack-lg max-w-5xl mx-auto items-stretch">
         
@@ -165,18 +129,22 @@ export default function JobPreferences() {
             <div className="absolute inset-0 bg-gradient-to-r from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
             
             <div className="flex flex-col md:flex-row items-center gap-6 relative z-10">
-              <button 
-                onClick={voiceState === 'idle' ? handleStartSpeaking : undefined}
-                className={`w-20 h-20 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-transform ${voiceState === 'listening' ? 'bg-[#0F766E] text-white border-[#0F766E] animate-pulse-ring scale-110' : voiceState === 'processing' ? 'bg-[#F0FDFA] border-[#0F766E] text-[#0F766E]' : voiceState === 'success' ? 'bg-[#0F766E] text-white border-[#0F766E]' : 'bg-[#F0FDFA] border-[#0F766E] text-[#0F766E] hover:scale-105 cursor-pointer'}`}
-              >
-                {voiceState === 'processing' ? (
-                  <span className="material-symbols-outlined text-[32px] animate-spin">sync</span>
-                ) : voiceState === 'success' ? (
-                  <span className="material-symbols-outlined text-[32px]">check</span>
-                ) : (
-                  <span className="material-symbols-outlined text-[32px]">mic</span>
-                )}
-              </button>
+              <div className="relative flex items-center justify-center flex-shrink-0">
+                <span className="absolute w-[128px] h-[128px] rounded-full border border-secondary/15 pointer-events-none"></span>
+                <span className="absolute w-[168px] h-[168px] rounded-full border border-primary-container/10 pointer-events-none hidden md:block"></span>
+                <button
+                  onClick={voiceState === 'idle' ? handleStartSpeaking : undefined}
+                  className={`relative w-20 h-20 rounded-full border-2 flex items-center justify-center transition-transform ${voiceState === 'listening' ? 'bg-[#0F766E] text-white border-[#0F766E] animate-pulse-ring scale-110' : voiceState === 'processing' ? 'bg-[#F0FDFA] border-[#0F766E] text-[#0F766E]' : voiceState === 'success' ? 'bg-[#0F766E] text-white border-[#0F766E]' : 'bg-[#F0FDFA] border-[#0F766E] text-[#0F766E] hover:scale-105 cursor-pointer'}`}
+                >
+                  {voiceState === 'processing' ? (
+                    <span className="material-symbols-outlined text-[32px] animate-spin">sync</span>
+                  ) : voiceState === 'success' ? (
+                    <span className="material-symbols-outlined text-[32px]">check</span>
+                  ) : (
+                    <span className="material-symbols-outlined text-[32px]">mic</span>
+                  )}
+                </button>
+              </div>
               
               <div className="text-center md:text-left flex-1 w-full">
                 {voiceState === 'idle' && (
@@ -361,10 +329,6 @@ export default function JobPreferences() {
           </section>
 
         </div>
-      </div>
-
-      <div className="fixed bottom-0 left-0 right-0 pointer-events-none z-0">
-         <BottomWaves variant="verification" />
       </div>
 
     </div>

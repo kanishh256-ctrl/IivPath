@@ -98,5 +98,37 @@ export default {
   myApps_emptySubtitle: 'You haven\'t applied for any jobs yet. Start exploring!',
   myApps_findJobs: 'Find Jobs',
   myApps_errorLoad: 'We couldn\'t load your applications right now.',
-  myApps_retry: 'Try Again'
+  myApps_retry: 'Try Again',
+
+  jobsList_title: 'Find work',
+  jobsList_subtitle: 'Jobs near you in Salem',
+  jobsList_tabMatches: 'Matches for you',
+  jobsList_tabDiscover: 'Discover near you',
+  jobsList_matchesHint: 'Roles that fit your current skills',
+  jobsList_discoverHint: 'Nearby roles you can grow into — most offer training',
+  jobsList_search: 'Search job, company or skill',
+  jobsList_count: 'jobs',
+  jobsList_empty: 'No jobs match your search. Try a different word or filter.',
+  jobsList_toLearn: 'to learn',
+  jobsList_trainingBadge: 'Training provided',
+  jobsList_viewJob: 'View Job',
+  jobsList_loading: 'Loading jobs near you...',
+
+  jobDetails_gapTitle: 'Skills & qualifications to build',
+  jobDetails_gapReady: 'You are ready for this role.',
+  jobDetails_gapClose: 'You are close — a little learning will get you there.',
+  jobDetails_gapStretch: 'This is a step up. Here is what to learn first.',
+  jobDetails_youHave: 'You already have',
+  jobDetails_toLearn: 'To learn',
+  jobDetails_readiness: 'Readiness',
+  jobDetails_trainingAvailable: 'Training available',
+
+  appStatus_back: 'Back to My Applications',
+  appStatus_notFound: 'We couldn\'t find this application.',
+  appStatus_appliedOn: 'Applied on',
+  appStatus_progress: 'Application progress',
+  appStatus_nextStep: 'What you can do now',
+  appStatus_jobSummary: 'The job you applied for',
+  appStatus_viewJob: 'View job details',
+  appStatus_findSimilar: 'Find similar jobs'
 };

@@ -1,11 +1,13 @@
 import { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import Header from '../../components/layout/Header';
-import BottomWaves from '../../components/layout/BottomWaves';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { verifyCertificate } from '../../services/certificateService';
+import OnboardingStepper from '../../components/layout/OnboardingStepper';
 
 export default function CertificateVerification() {
   const navigate = useNavigate();
+  const location = useLocation();
+  // 'edit' when reached from My Profile; otherwise part of onboarding.
+  const isEditMode = location.state?.mode === 'edit';
   const fileInputRef = useRef(null);
   
   // 'idle' | 'scanning' | 'selected' | 'processing' | 'error'
@@ -39,7 +41,7 @@ export default function CertificateVerification() {
     
     try {
       await verifyCertificate(file);
-      navigate('/personal-details');
+      navigate(isEditMode ? '/profile' : '/personal-details');
     } catch (err) {
       console.error(err);
       setStatus('error');
@@ -74,13 +76,11 @@ export default function CertificateVerification() {
         </svg>
       </div>
 
-      <Header />
-
-      <main className="relative z-10 flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto w-full">
+      <main className="relative z-10 flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-stack-md max-w-container-max mx-auto w-full">
         <div className="w-full max-w-4xl flex flex-col items-center">
-          
+
           {/* Contextual Header & Progress */}
-          <div className="text-center mb-stack-lg w-full max-w-2xl mt-12">
+          <div className="text-center mb-stack-md w-full max-w-2xl">
             <div className="w-16 h-16 bg-primary-container rounded-xl flex items-center justify-center mx-auto mb-6 shadow-sm">
               <span className="material-symbols-outlined text-[2rem] text-on-primary">verified_user</span>
             </div>
@@ -91,29 +91,8 @@ export default function CertificateVerification() {
               To continue, please verify your community certificate. You can scan your certificate using your camera or upload an existing file.
             </p>
             
-            {/* Progress Timeline */}
-            <div className="flex items-center justify-center gap-4 w-full max-w-md mx-auto">
-              <div className="flex flex-col items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[1rem]">check</span>
-                </div>
-                <span className="font-label-sm text-label-sm text-secondary font-bold">Account</span>
-              </div>
-              <div className="w-16 h-[2px] bg-secondary"></div>
-              <div className="flex flex-col items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md">
-                  <span className="font-label-sm text-label-sm">2</span>
-                </div>
-                <span className="font-label-sm text-label-sm text-primary font-bold">Verify</span>
-              </div>
-              <div className="w-16 h-[2px] bg-surface-variant"></div>
-              <div className="flex flex-col items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
-                  <span className="font-label-sm text-label-sm">3</span>
-                </div>
-                <span className="font-label-sm text-label-sm text-on-surface-variant font-bold">Profile</span>
-              </div>
-            </div>
+            {/* Progress */}
+            <OnboardingStepper currentStep={2} />
           </div>
 
           {/* Dynamic Area based on Status */}
@@ -245,8 +224,6 @@ export default function CertificateVerification() {
           
         </div>
       </main>
-
-      <BottomWaves variant="verification" />
 
       {/* Global CSS for page specific animations not covered by tailwind config */}
       <style dangerouslySetInnerHTML={{__html: `

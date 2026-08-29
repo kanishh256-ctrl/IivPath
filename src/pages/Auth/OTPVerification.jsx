@@ -2,8 +2,6 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { verifyOTP, sendOTP } from '../../services/authService';
-import Header from '../../components/layout/Header';
-import BottomWaves from '../../components/layout/BottomWaves';
 import OTPInput from '../../components/auth/OTPInput';
 
 export default function OTPVerification() {
@@ -93,10 +91,8 @@ export default function OTPVerification() {
         </svg>
       </div>
 
-      <Header />
-
       {/* Main Content: Two-Zone Layout */}
-      <main className="flex-grow flex flex-col md:flex-row relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-md gap-stack-lg min-h-[60vh] pb-32 mt-20">
+      <main className="flex-grow flex flex-col md:flex-row relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-md gap-stack-lg min-h-[60vh] pb-32">
         
         {/* Left Panel: Brand & Voice Context (Hidden on small screens for focus) */}
         <div className="hidden md:flex flex-1 flex-col justify-center items-start pl-8 pr-16 relative">
@@ -206,8 +202,6 @@ export default function OTPVerification() {
           </div>
         </div>
       </main>
-      
-      <BottomWaves variant="auth" />
     </div>
   );
 }

@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useLanguageContext } from '../../context/LanguageContext';
 import { translations } from '../../translations';
-import BottomWaves from '../../components/layout/BottomWaves';
 // We would ideally fetch the job based on applicationId, but for the prototype
 // we can hardcode or retrieve from a lightweight state.
 // Since the prompt allows simulating the job details from a mock, let's just 
@@ -41,7 +40,7 @@ export default function ApplicationSuccess() {
         </svg>
       </div>
 
-      <div className="relative z-10 pt-stack-sm md:pt-[60px] pb-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col items-center w-full">
+      <div className="relative z-10 pt-stack-sm md:pt-stack-md pb-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col items-center w-full">
         
         {/* Application Journey */}
         <div className="w-full max-w-3xl mb-stack-lg hidden md:block">
@@ -173,11 +172,6 @@ export default function ApplicationSuccess() {
         </div>
       </div>
 
-      {/* Signature Waves Footer */}
-      <div className="absolute bottom-0 left-0 right-0 w-full z-0 pointer-events-none">
-        <BottomWaves variant="verification" />
-      </div>
-      
       {/* Required keyframes are usually in index.css but added inline support via tailwind plugins if needed */}
       <style>{`
         @keyframes pulseSuccess {

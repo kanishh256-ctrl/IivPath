@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguageContext } from '../../context/LanguageContext';
 import { translations } from '../../translations';
-import BottomWaves from '../../components/layout/BottomWaves';
+import OnboardingStepper from '../../components/layout/OnboardingStepper';
 
 export default function ProfileSetupComplete() {
   const navigate = useNavigate();
@@ -13,7 +13,7 @@ export default function ProfileSetupComplete() {
   const prefs = profileData?.jobPreferences || {};
 
   return (
-    <div className="flex-grow w-full flex flex-col relative z-10 px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto pb-[30vh]">
+    <div className="flex-grow w-full flex flex-col relative z-10 px-margin-mobile md:px-margin-desktop py-stack-md max-w-container-max mx-auto">
       
       {/* Decorative Background Elements */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
@@ -31,31 +31,7 @@ export default function ProfileSetupComplete() {
 
       <div className="flex flex-col items-center justify-center w-full relative z-10">
         {/* Progress Stepper */}
-        <div className="w-full max-w-2xl flex items-center justify-between mb-stack-lg relative hidden md:flex">
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-[2px] bg-outline-variant/30 -z-10"></div>
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-secondary"></div>
-            <span className="font-label-sm text-outline hidden md:block">Account</span>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-secondary"></div>
-            <span className="font-label-sm text-outline hidden md:block">Verify</span>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-secondary"></div>
-            <span className="font-label-sm text-outline hidden md:block">About You</span>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-secondary"></div>
-            <span className="font-label-sm text-outline hidden md:block">Work Prefs</span>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-6 h-6 rounded-full bg-primary border-4 border-[#F4F6F1] flex items-center justify-center ring-2 ring-primary">
-              <div className="w-2 h-2 rounded-full bg-on-primary animate-pulse"></div>
-            </div>
-            <span className="font-label-sm text-primary font-bold">Ready</span>
-          </div>
-        </div>
+        <OnboardingStepper currentStep={5} className="mb-stack-md" />
 
         {/* Success Visual */}
         <div className="relative w-32 h-32 mb-stack-md flex items-center justify-center">
@@ -169,8 +145,6 @@ export default function ProfileSetupComplete() {
         </div>
 
       </div>
-
-      <BottomWaves variant="success" />
 
     </div>
   );

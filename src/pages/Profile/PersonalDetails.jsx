@@ -1,12 +1,15 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { startListening, processTranscript } from '../../services/voiceService';
 import { savePersonalDetails } from '../../services/profileService';
-import BottomWaves from '../../components/layout/BottomWaves';
+import OnboardingStepper from '../../components/layout/OnboardingStepper';
 
 export default function PersonalDetails() {
   const navigate = useNavigate();
+  const location = useLocation();
+  // 'edit' when reached from My Profile; otherwise part of onboarding.
+  const isEditMode = location.state?.mode === 'edit';
   const { setProfileData } = useAuth();
   
   // Voice interaction states: 'idle', 'listening', 'processing', 'confirmation', 'saving', 'success'
@@ -64,7 +67,7 @@ export default function PersonalDetails() {
         setProfileData(formData);
         setVoiceState('success');
         setTimeout(() => {
-          navigate('/job-preferences');
+          navigate(isEditMode ? '/profile' : '/job-preferences');
         }, 1500);
       }
     } catch (error) {
@@ -90,43 +93,7 @@ export default function PersonalDetails() {
     <div className="flex-grow flex flex-col items-center justify-start w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-stack-md pb-stack-lg z-10 relative">
       
       {/* Stepper */}
-      <div className="w-full max-w-2xl mb-stack-lg flex items-center justify-center">
-        <div className="flex items-center w-full justify-between relative">
-          <div className="absolute left-0 right-0 top-1/2 h-[2px] bg-outline-variant -z-10 translate-y-[-50%] border-t-2 border-dashed border-outline-variant"></div>
-          
-          {/* Step 1: Account */}
-          <div className="flex flex-col items-center gap-2 bg-background px-2">
-            <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary shadow-sm">
-              <span className="material-symbols-outlined text-[1.125rem]">check</span>
-            </div>
-            <span className="font-label-sm text-label-sm text-secondary">Account</span>
-          </div>
-          
-          {/* Step 2: Verify */}
-          <div className="flex flex-col items-center gap-2 bg-background px-2">
-            <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary shadow-sm">
-              <span className="material-symbols-outlined text-[1.125rem]">check</span>
-            </div>
-            <span className="font-label-sm text-label-sm text-secondary">Verify</span>
-          </div>
-          
-          {/* Step 3: About You (Active) */}
-          <div className="flex flex-col items-center gap-2 bg-background px-2">
-            <div className="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center border-2 border-secondary text-on-secondary-container shadow-sm">
-              <span className="font-label-md text-label-md">3</span>
-            </div>
-            <span className="font-label-sm text-label-sm text-on-surface font-bold">About You</span>
-          </div>
-          
-          {/* Step 4: Continue */}
-          <div className="flex flex-col items-center gap-2 bg-background px-2">
-            <div className="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center border-2 border-outline-variant text-outline">
-              <span className="font-label-md text-label-md">4</span>
-            </div>
-            <span className="font-label-sm text-label-sm text-outline">Continue</span>
-          </div>
-        </div>
-      </div>
+      <OnboardingStepper currentStep={3} className="mb-stack-md" />
 
       {/* Section Header */}
       <div className="w-full text-center mb-stack-md flex flex-col items-center">
@@ -145,16 +112,19 @@ export default function PersonalDetails() {
       <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-gutter lg:gap-stack-lg items-stretch">
         
         {/* LEFT: Voice Guidance Panel */}
-        <div className="glass-panel rounded-xl p-stack-md flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden">
-          {/* Decorative concentric circles */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
-            <div className="w-[200px] h-[200px] rounded-full border border-primary"></div>
-            <div className="w-[280px] h-[280px] rounded-full border border-secondary absolute"></div>
-          </div>
-          
-          {/* Mic visualization area */}
-          <div className="relative z-10 flex flex-col items-center mb-stack-md mt-auto">
-            <div className={`w-24 h-24 rounded-full flex items-center justify-center text-on-primary shadow-lg mb-6 transition-colors duration-300 ${voiceState === 'listening' ? 'bg-secondary animate-pulse-ring' : 'bg-primary-container'}`}>
+        <div className="glass-panel rounded-xl p-stack-md flex flex-col items-center justify-center gap-stack-md min-h-[420px] relative overflow-hidden">
+
+          {/* Mic with concentric rings */}
+          <div className="relative flex items-center justify-center py-4">
+            <div className="absolute w-[200px] h-[200px] rounded-full border border-primary-container/15"></div>
+            <div className="absolute w-[280px] h-[280px] rounded-full border border-secondary/15"></div>
+            <button
+              type="button"
+              onClick={voiceState === 'idle' ? handleStartSpeaking : undefined}
+              disabled={voiceState !== 'idle'}
+              aria-label="Start speaking"
+              className={`relative z-10 w-24 h-24 rounded-full flex items-center justify-center text-on-primary shadow-lg transition-all duration-300 ${voiceState === 'listening' ? 'bg-secondary animate-pulse-ring' : 'bg-primary-container'} ${voiceState === 'idle' ? 'cursor-pointer hover:scale-105' : 'cursor-default'}`}
+            >
               {voiceState === 'processing' ? (
                 <span className="material-symbols-outlined text-[2.5rem] animate-spin">sync</span>
               ) : voiceState === 'success' ? (
@@ -162,33 +132,30 @@ export default function PersonalDetails() {
               ) : (
                 <span className="material-symbols-outlined text-[2.5rem]" style={{ fontVariationSettings: "'FILL' 1" }}>mic</span>
               )}
-            </div>
-            
+            </button>
+          </div>
+
+          {/* Status / action */}
+          <div className="flex flex-col items-center justify-center text-center min-h-[48px]">
             {voiceState === 'idle' && (
-              <button 
+              <button
                 onClick={handleStartSpeaking}
                 className="bg-primary-container text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center gap-2"
               >
-                🎙 Start Speaking
+                <span className="material-symbols-outlined text-[18px]">mic</span> Start Speaking
               </button>
             )}
-            
             {voiceState === 'listening' && (
-              <div className="font-label-md text-label-md text-secondary animate-pulse">
-                I am listening...
-              </div>
+              <div className="font-label-md text-label-md text-secondary animate-pulse">I am listening...</div>
             )}
-            
             {voiceState === 'processing' && (
-              <div className="font-label-md text-label-md text-on-surface-variant">
-                Processing your details...
-              </div>
+              <div className="font-label-md text-label-md text-on-surface-variant">Processing your details...</div>
             )}
           </div>
-          
+
           {/* Interaction Display */}
           {(voiceState === 'confirmation' || voiceState === 'saving' || voiceState === 'success') && (
-            <div className="w-full bg-surface-container-low rounded-lg p-4 border border-outline-variant/30 mt-auto relative z-10 animate-fade-in">
+            <div className="w-full bg-surface-container-low rounded-lg p-4 border border-outline-variant/30 relative z-10 animate-fade-in">
               <div className="mb-3">
                 <span className="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Understood</span>
                 <p className="font-body-md text-body-md text-on-surface font-medium">Please verify your details</p>
@@ -329,11 +296,6 @@ export default function PersonalDetails() {
             </div>
           </form>
         </div>
-      </div>
-      
-      {/* BottomWaves Variant (Verification) matches the required landscape footprint */}
-      <div className="fixed bottom-0 left-0 right-0 z-0 pointer-events-none">
-        <BottomWaves variant="verification" />
       </div>
     </div>
   );

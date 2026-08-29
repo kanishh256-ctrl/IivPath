@@ -13,9 +13,9 @@ export default function LanguageSelector() {
   };
   
   return (
-    <button 
+    <button
       onClick={() => setIsWelcomeModalOpen(true)}
-      className="flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:text-primary transition-colors"
+      className="flex items-center gap-2 rounded-full border border-primary-container/15 bg-white/60 px-4 py-2 text-on-surface-variant transition-colors hover:border-primary-container/30 hover:text-primary-container"
     >
       <span className="material-symbols-outlined text-sm">language</span>
       <span className="font-label-md text-label-md">{languageNames[language] || 'English'}</span>
